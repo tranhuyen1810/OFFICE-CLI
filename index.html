@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OfficeCLI Deploy Status</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: #fffdf7;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #d9d0c2;
+      --accent: #0d9488;
+      --accent-2: #0f766e;
+      --warn: #b45309;
+      --ok: #15803d;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(31, 41, 55, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, #f3ede2 0, transparent 36%),
+        radial-gradient(circle at 85% 5%, #d7efe9 0, transparent 34%),
+        var(--bg);
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fffbf0 0%, #f3fff8 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      animation: rise 420ms ease-out both;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.35rem, 2.7vw, 2rem);
+      letter-spacing: 0.2px;
+    }
+
+    p { margin: 0; }
+
+    .muted { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      animation: rise 500ms ease-out both;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    li { margin: 4px 0; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--ok);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.5);
+      animation: pulse 1.8s infinite;
+    }
+
+    .cli {
+      background: #1c222b;
+      color: #d8e1ef;
+      border-radius: 12px;
+      border: 1px solid #374151;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 120ms ease, background 120ms ease;
+    }
+
+    .btn:hover { background: var(--accent-2); transform: translateY(-1px); }
+
+    .btn.alt {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .warning {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #f3d19c;
+      background: #fff6e8;
+      color: var(--warn);
+      font-size: 0.92rem;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(21, 128, 61, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 16px 12px 24px; }
+      .hero, .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>OFFICE-CLI / Vercel Deployment</h1>
+      <p class="muted">
+        This static control page confirms the Vercel deployment route is alive and the UI renders correctly on both desktop and mobile.
+      </p>
+      <div class="status"><span class="dot" aria-hidden="true"></span>UI status: online</div>
+      <div class="cta">
+        <a class="btn" href="https://github.com/iOfficeAI/OfficeCLI" target="_blank" rel="noreferrer">GitHub Repository</a>
+        <button class="btn alt" id="copy">Copy Quick Start</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Main Capability</h2>
+        <ul>
+          <li>Create/edit DOCX, XLSX, PPTX</li>
+          <li>Render HTML preview for agent feedback loop</li>
+          <li>Single self-contained binary</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Quick Start</h2>
+        <div class="cli" id="quickstart">officecli create deck.pptx
+officecli add deck.pptx / --type slide --prop title="Hello"
+officecli view deck.pptx html</div>
+        <div class="warning">Note: this Vercel page is a web dashboard/status UI. The OfficeCLI command execution itself runs as a local/native CLI process.</div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('copy');
+    const quick = document.getElementById('quickstart');
+
+    btn.addEventListener('click', async () => {
+      const text = quick.textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy Quick Start'), 1200);
+      } catch {
+        btn.textContent = 'Clipboard blocked';
+        setTimeout(() => (btn.textContent = 'Copy Quick Start'), 1200);
+      }
+    });
+  </script>
+</body>
+</html>

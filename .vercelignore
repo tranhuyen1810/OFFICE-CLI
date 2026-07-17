@@ -1,0 +1,7 @@
+.git
+.git/**
+OfficeCLI/src/**/bin
+OfficeCLI/src/**/obj
+OfficeCLI/**/__pycache__
+OfficeCLI/.git
+OfficeCLI/.git/**
